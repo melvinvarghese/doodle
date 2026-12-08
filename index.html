@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse free printable A4 coloring pages, from bold shapes to detailed woodland scenes.">
+  <meta name="theme-color" content="#f8f5ed">
+  <title>Doodle — Printable Coloring Pages</title>
+  <style>
+    :root { color-scheme: light; --paper: #f8f5ed; --ink: #253b30; --muted: #526057; --green: #24523d; --line: #d9dfd5; --white: #fff; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
+    img { display: block; max-width: 100%; }
+    .wrap { width: min(1100px, 92%); margin-inline: auto; }
+    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.2rem; }
+    .brand { font: bold 1.85rem Georgia, serif; letter-spacing: -.06em; color: var(--ink); text-decoration: none; }
+    .nav { color: var(--green); text-underline-offset: .27em; }
+    .intro { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(1rem, 5vw, 5rem); padding: clamp(1.25rem, 5vw, 4.5rem); border-radius: 1.5rem; background: #e4ebdd; }
+    h1, h2, h3 { margin: 0; font-family: Georgia, serif; }
+    h1 { font-size: clamp(2.55rem, 6.5vw, 5.15rem); line-height: .98; letter-spacing: -.065em; }
+    .intro p { max-width: 34ch; margin: 1.1rem 0 0; }
+    .intro-art { width: min(100%, 240px); margin-inline: auto; border: 1px solid #bfcebf; border-radius: .5rem; box-shadow: 7px 8px 0 #c7d6c3; transform: rotate(4deg); }
+    #gallery { padding-block: 2.7rem 4rem; }
+    h2 { font-size: clamp(1.8rem, 5vw, 2.55rem); letter-spacing: -.035em; }
+    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .75rem; padding-top: 1rem; }
+    label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 650; }
+    input, select, button { font: inherit; }
+    input, select { width: 100%; min-height: 2.85rem; padding: .45rem .75rem; border: 1px solid #a4b0a7; border-radius: .55rem; background: var(--white); color: var(--ink); }
+    :focus-visible { outline: 3px solid #a6442c; outline-offset: 3px; }
+    #status { color: var(--muted); margin: 1rem 0; }
+    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
+    .card { display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 1rem; }
+    .sheet { display: grid; place-items: center; min-height: 0; padding: 1rem; background: #ecf0e7; text-decoration: none; }
+    .sheet img { width: 100%; max-width: 185px; aspect-ratio: 360 / 509; object-fit: contain; background: white; border: 1px solid #d5ded2; border-radius: .25rem; }
+    .details { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: .95rem; }
+    .meta { margin: 0 0 .3rem; color: var(--muted); font-size: .82rem; }
+    h3 { font-size: 1.2rem; line-height: 1.15; margin-bottom: .85rem; }
+    .download, #more { display: inline-flex; align-items: center; min-height: 2.75rem; border: 0; border-radius: .5rem; padding: .45rem .8rem; cursor: pointer; font-weight: 650; background: var(--green); color: white; text-decoration: none; }
+    .download { margin-top: auto; }
+    .download:hover, #more:hover { background: #193f2e; }
+    #more { display: flex; margin: 1.5rem auto 0; }
+    #more[hidden] { display: none; }
+    @media (max-width: 610px) {
+      .intro { grid-template-columns: 1fr; }
+      .intro-art { display: none; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .filters label:first-child { grid-column: 1 / -1; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
+      .sheet, .details { padding: .65rem; }
+    }
+    @media (max-width: 350px) { .cards { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <a class="brand" href="./" aria-label="Doodle home">doodle.</a>
+      <a class="nav" href="#gallery">Browse pages</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro" aria-labelledby="page-title">
+      <div>
+        <h1 id="page-title">A little time to color.</h1>
+        <p>Free A4 coloring pages for kids and adults. Pick a design, print it, and make it yours.</p>
+      </div>
+      <img class="intro-art" src="thumbnails/owl-reading-in-a-tree-hollow.webp" width="360" height="509" alt="Line drawing of an owl reading in a tree hollow">
+    </section>
+    <section id="gallery" aria-labelledby="gallery-title">
+      <h2 id="gallery-title">Coloring pages</h2>
+      <div class="filters">
+        <label>Search <input id="search" type="search" placeholder="Try fox or owl" autocomplete="off" disabled></label>
+        <label>Collection <select id="category" disabled><option value="">All collections</option></select></label>
+        <label>Difficulty <select id="difficulty" disabled>
+          <option value="">All levels</option>
+          <option value="simple">Simple</option>
+          <option value="classic">Classic</option>
+          <option value="detailed">Detailed</option>
+        </select></label>
+      </div>
+      <p id="status" role="status">Loading coloring pages…</p>
+      <noscript>Enable JavaScript to browse the coloring pages.</noscript>
+      <div id="cards" class="cards"></div>
+      <button id="more" type="button" aria-controls="cards" hidden>Show more pages</button>
+    </section>
+  </main>
+  <template id="card-template">
+    <article class="card">
+      <a class="sheet"><img width="360" height="509" loading="lazy" decoding="async" alt=""></a>
+      <div class="details">
+        <p class="meta"></p>
+        <h3></h3>
+        <a class="download" download>Download A4 PDF</a>
+      </div>
+    </article>
+  </template>
+  <script type="module">
+    const search = document.querySelector('#search');
+    const category = document.querySelector('#category');
+    const difficulty = document.querySelector('#difficulty');
+    const status = document.querySelector('#status');
+    const cards = document.querySelector('#cards');
+    const more = document.querySelector('#more');
+    const template = document.querySelector('#card-template');
+    const levels = { simple: 'Simple', classic: 'Classic', detailed: 'Detailed' };
+    const pageSize = 24;
+    let pages = [];
+    let results = [];
+    let shown = 0;
+
+    function makeCard(page) {
+      const card = template.content.cloneNode(true);
+      const preview = card.querySelector('.sheet');
+      preview.href = page.pdf;
+      preview.setAttribute('aria-label', 'Open A4 PDF for ' + page.title);
+      const image = card.querySelector('img');
+      image.src = page.thumbnail;
+      card.querySelector('.meta').textContent = page.category + ' · ' + levels[page.difficulty];
+      card.querySelector('h3').textContent = page.title;
+      const download = card.querySelector('.download');
+      download.href = page.pdf;
+      download.setAttribute('aria-label', 'Download A4 PDF for ' + page.title);
+      return card;
+    }
+
+    function showNextBatch(moveFocus = false) {
+      const batch = document.createDocumentFragment();
+      const end = Math.min(shown + pageSize, results.length);
+      const firstNewCard = shown;
+      for (const page of results.slice(shown, end)) batch.append(makeCard(page));
+      cards.append(batch);
+      shown = end;
+      more.hidden = shown >= results.length;
+      status.textContent = results.length === 0
+        ? 'No matching pages. Try another search or change the filters.'
+        : 'Showing ' + shown + ' of ' + results.length + ' coloring ' + (results.length === 1 ? 'page.' : 'pages.');
+      if (moveFocus) cards.children[firstNewCard]?.querySelector('.sheet').focus();
+    }
+
+    function filterPages() {
+      const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+      results = pages.filter(page => {
+        const keywords = Array.isArray(page.tags) ? page.tags.join(' ') : '';
+        const content = [page.title, page.category, page.difficulty, keywords].join(' ').toLowerCase();
+        return terms.every(term => content.includes(term))
+          && (!category.value || page.category === category.value)
+          && (!difficulty.value || page.difficulty === difficulty.value);
+      });
+      shown = 0;
+      cards.replaceChildren();
+      showNextBatch();
+    }
+
+    try {
+      const response = await fetch('./catalog.json');
+      if (!response.ok) throw new Error('Catalog HTTP ' + response.status);
+      pages = await response.json();
+      for (const name of [...new Set(pages.map(page => page.category))].sort()) {
+        category.add(new Option(name, name));
+      }
+      search.addEventListener('input', filterPages);
+      category.addEventListener('change', filterPages);
+      difficulty.addEventListener('change', filterPages);
+      more.addEventListener('click', () => showNextBatch(true));
+      for (const control of [search, category, difficulty]) control.disabled = false;
+      filterPages();
+    } catch (error) {
+      status.textContent = 'The gallery could not load. On the website, keep catalog.json beside index.html and reload.';
+      console.error(error);
+    }
+  </script>
+</body>
+</html>
