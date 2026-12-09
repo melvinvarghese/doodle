@@ -3757,6 +3757,168 @@
         "geometric-mandala",
         "nature-pattern"
       ]
+    },
+    {
+      "slug": "zen-botanical-terrarium",
+      "title": "Zen Botanical Terrarium",
+      "collection": "nature",
+      "difficulty": "detailed",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A geometric hanging glass terrarium filled with rosette succulents, arching fern fronds, trailing ivy, and smooth river pebbles. Fine botanical line work designed for calm, focused adult coloring.",
+      "seo_title": "Free Zen Botanical Terrarium Coloring Page – Art Therapy PDF | Doodle",
+      "seo_description": "Download a free adult art-therapy botanical terrarium coloring page with succulents and ferns in 300 DPI A4 and US Letter PDF.",
+      "alt": "Black-and-white art-therapy coloring page of a hanging glass terrarium filled with succulents, ferns, ivy, and river pebbles",
+      "tags": [
+        "art therapy",
+        "terrarium",
+        "succulents",
+        "botanical",
+        "adult",
+        "mindful"
+      ],
+      "related": [
+        "botanical-leaves",
+        "mindful-floral-wreath",
+        "wildflower-garden"
+      ]
+    },
+    {
+      "slug": "coastal-lighthouse",
+      "title": "Coastal Lighthouse",
+      "collection": "seasonal",
+      "difficulty": "detailed",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A serene coastal lighthouse and keeper cottage perched above rhythmic ocean waves, wild cliffside grasses, stepping stones, and distant seagulls.",
+      "seo_title": "Free Coastal Lighthouse Coloring Page – Art Therapy PDF | Doodle",
+      "seo_description": "Print a free adult art-therapy coastal lighthouse coloring page with ocean waves and cliffside wildflowers in A4 and US Letter PDF.",
+      "alt": "Black-and-white art-therapy coloring page of a coastal lighthouse on a cliff overlooking ocean waves and wildflowers",
+      "tags": [
+        "art therapy",
+        "lighthouse",
+        "ocean",
+        "waves",
+        "coastal",
+        "adult"
+      ],
+      "related": [
+        "summer-vacation",
+        "wave-mosaic",
+        "garden-cottage"
+      ]
+    },
+    {
+      "slug": "mindful-floral-wreath",
+      "title": "Mindful Floral Wreath",
+      "collection": "nature",
+      "difficulty": "detailed",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "An intricate circular wreath of layered peonies, roses, chamomile daisies, and eucalyptus stems framing a quiet open center for unhurried shading.",
+      "seo_title": "Free Mindful Floral Wreath Coloring Page – Art Therapy PDF | Doodle",
+      "seo_description": "Download a free adult art-therapy floral wreath coloring page with peonies, roses, and eucalyptus in A4 and US Letter PDF.",
+      "alt": "Black-and-white art-therapy coloring page of a circular botanical wreath with peonies, roses, daisies, and eucalyptus",
+      "tags": [
+        "art therapy",
+        "wreath",
+        "peonies",
+        "floral",
+        "mindful",
+        "adult"
+      ],
+      "related": [
+        "flower-bouquet",
+        "zen-botanical-terrarium",
+        "zentangle-butterfly"
+      ]
+    },
+    {
+      "slug": "zen-koi-pond",
+      "title": "Zen Koi Pond",
+      "collection": "animals",
+      "difficulty": "detailed",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "Two graceful koi fish swimming head-to-tail in a calm circular pond surrounded by concentric water ripples, blooming lotus flowers, and lily pads.",
+      "seo_title": "Free Zen Koi Pond Coloring Page – Art Therapy PDF | Doodle",
+      "seo_description": "Print a free adult art-therapy koi fish pond coloring page with lotus blossoms and ripples in 300 DPI A4 and US Letter PDF.",
+      "alt": "Black-and-white art-therapy coloring page of two koi fish swimming among lotus flowers, lily pads, and water ripples",
+      "tags": [
+        "art therapy",
+        "koi",
+        "fish",
+        "lotus",
+        "zen",
+        "adult"
+      ],
+      "related": [
+        "fox-in-wildflower-meadow",
+        "rabbit-in-flower-garden",
+        "mindful-floral-wreath"
+      ]
+    },
+    {
+      "slug": "zentangle-butterfly",
+      "title": "Zentangle Butterfly",
+      "collection": "nature",
+      "difficulty": "detailed",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A symmetrical swallowtail butterfly filled with meditative floral and paisley wing patterns, framed by delicate wildflower sprigs.",
+      "seo_title": "Free Zentangle Butterfly Coloring Page – Art Therapy PDF | Doodle",
+      "seo_description": "Download a free adult art-therapy zentangle butterfly coloring page in printable 300 DPI A4 and US Letter PDF formats.",
+      "alt": "Black-and-white art-therapy coloring page of a symmetrical butterfly with floral paisley wing patterns and wildflowers",
+      "tags": [
+        "art therapy",
+        "butterfly",
+        "zentangle",
+        "paisley",
+        "mindful",
+        "adult"
+      ],
+      "related": [
+        "butterfly-garden",
+        "mindful-floral-wreath",
+        "wildflower-garden"
+      ]
+    },
+    {
+      "slug": "wave-mosaic",
+      "title": "Stained-Glass Wave Mosaic",
+      "collection": "mandala",
+      "difficulty": "detailed",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A full-page stained-glass style mosaic of curling ocean waves, layered rolling hills, and a rising sun with radiating rays for meditative color-blocking.",
+      "seo_title": "Free Stained-Glass Wave Mosaic Coloring Page – Art Therapy PDF | Doodle",
+      "seo_description": "Print a free adult art-therapy stained-glass wave and sun mosaic coloring page in A4 and US Letter PDF formats.",
+      "alt": "Black-and-white art-therapy stained-glass mosaic coloring page with ocean waves, rolling hills, and rising sun",
+      "tags": [
+        "art therapy",
+        "mosaic",
+        "stained glass",
+        "waves",
+        "sun",
+        "adult"
+      ],
+      "related": [
+        "coastal-lighthouse",
+        "abstract-symmetry",
+        "geometric-mandala"
+      ]
     }
   ]
 }

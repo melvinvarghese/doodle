@@ -3,8 +3,10 @@ Static site generator for Doodle (https://doodle.melvinvarghese.in).
 Editorial Print Studio architecture: generates 43 static HTML pages + sitemap.xml.
 """
 from __future__ import annotations
+import email.utils
 import html
 import json
+from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -533,6 +535,51 @@ def build_sitemap():
     write_page("sitemap.xml", xml)
 
 
+def build_pinterest_feed():
+    """Generate RSS 2.0 feed (pinterest-feed.xml) for Pinterest Auto-publish."""
+    items = []
+    for p in PAGES:
+        col = COLLECTIONS[p["collection"]]
+        page_url = f"{DOMAIN}/coloring-pages/{p['collection']}/{p['slug']}/"
+        pin_file = ROOT / "assets" / "images" / "pinterest" / f"{p['slug']}-pin.png"
+        if pin_file.exists():
+            img_url = f"{DOMAIN}/assets/images/pinterest/{p['slug']}-pin.png"
+            img_type = "image/png"
+            img_len = pin_file.stat().st_size
+        else:
+            prev_file = ROOT / "assets" / "images" / "previews" / f"{p['slug']}-coloring-page.webp"
+            img_url = f"{DOMAIN}/assets/images/previews/{p['slug']}-coloring-page.webp"
+            img_type = "image/webp"
+            img_len = prev_file.stat().st_size if prev_file.exists() else 0
+
+        dt = datetime.strptime(p["date"], "%Y-%m-%d").replace(hour=9, tzinfo=timezone.utc)
+        pub_date = email.utils.format_datetime(dt)
+        title = f"Free {p['title']} Coloring Page – Printable PDF"
+        desc = f"{p['description']} Free A4 & US Letter 300 DPI printable PDF from Doodle ({col['name']})."
+        items.append(f"""    <item>
+      <title>{esc(title)}</title>
+      <link>{esc(page_url)}</link>
+      <guid isPermaLink="true">{esc(page_url)}</guid>
+      <pubDate>{esc(pub_date)}</pubDate>
+      <description>{esc(desc)}</description>
+      <enclosure url="{esc(img_url)}" type="{img_type}" length="{img_len}"/>
+      <media:content url="{esc(img_url)}" medium="image"/>
+    </item>""")
+
+    rss = f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:media="http://search.yahoo.com/mrss/">
+  <channel>
+    <title>Doodle — Free Printable Coloring Pages</title>
+    <link>{DOMAIN}/</link>
+    <description>Free printable 300 DPI A4 and US Letter coloring pages from Doodle.</description>
+    <language>en</language>
+{chr(10).join(items)}
+  </channel>
+</rss>
+"""
+    write_page("pinterest-feed.xml", rss)
+
+
 def main():
     build_home()
     build_all_pages_index()
@@ -540,7 +587,8 @@ def main():
     build_individual_pages()
     build_static_pages()
     build_sitemap()
-    print(f"Built Editorial Print Studio site: 43 HTML pages + sitemap.xml")
+    build_pinterest_feed()
+    print(f"Built Editorial Print Studio site: {len(PAGES) + 13} HTML pages + sitemap.xml + pinterest-feed.xml")
 
 
 if __name__ == "__main__":
