@@ -39,6 +39,7 @@ def render_head(title: str, description: str, canonical_path: str, og_image: str
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p:domain_verify" content="d08c03d0dc358a0fb38743ffc741c7fb">
   <title>{esc(title)}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{esc(canonical)}">
