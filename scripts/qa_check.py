@@ -5,11 +5,16 @@ Automated QA check for Doodle static site:
 - Verifies all 60 PDFs (30 A4 + 30 US Letter) start with %PDF-
 - Verifies sitemap.xml XML syntax and URL coverage
 """
+import json
 import re
 import xml.etree.ElementTree as ET
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+DATA = json.loads((ROOT / "data" / "catalog.json").read_text(encoding="utf-8"))
+EXPECTED_PAGES = len(DATA["pages"])
+EXPECTED_PDFS = EXPECTED_PAGES * 2
+EXPECTED_SITEMAP = 6 + len(DATA["collections"]) + EXPECTED_PAGES
 html_files = sorted(ROOT.rglob("*.html"))
 
 titles = {}
@@ -65,10 +70,10 @@ for f in html_files:
         if not disk.exists():
             errors.append(f"{rel}: broken {attr}={target} -> {disk}")
 
-# Check 60 PDFs
+# Check PDFs
 pdfs = sorted((ROOT / "assets" / "downloads").glob("*.pdf"))
-if len(pdfs) != 60:
-    errors.append(f"Expected 60 PDFs, found {len(pdfs)}")
+if len(pdfs) != EXPECTED_PDFS:
+    errors.append(f"Expected {EXPECTED_PDFS} PDFs, found {len(pdfs)}")
 for p in pdfs:
     if p.stat().st_size < 1024 or not p.read_bytes().startswith(b"%PDF-"):
         errors.append(f"Invalid PDF: {p.name}")
@@ -77,8 +82,8 @@ for p in pdfs:
 try:
     tree = ET.parse(ROOT / "sitemap.xml")
     locs = [el.text for el in tree.getroot().iter("{http://www.sitemaps.org/schemas/sitemap/0.9}loc")]
-    if len(locs) != 42:
-        errors.append(f"Expected 42 sitemap URLs, found {len(locs)}")
+    if len(locs) != EXPECTED_SITEMAP:
+        errors.append(f"Expected {EXPECTED_SITEMAP} sitemap URLs, found {len(locs)}")
 except Exception as exc:
     errors.append(f"sitemap.xml parse error: {exc}")
 
