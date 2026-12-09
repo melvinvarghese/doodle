@@ -59,6 +59,15 @@
       "description": "Spring blooms, sunny summer picnics, crisp autumn leaves, and snowy winter scenes to celebrate every time of year.",
       "seo_title": "Free Seasonal Coloring Pages – Spring, Summer, Autumn & Winter | Doodle",
       "seo_description": "Print free seasonal coloring pages for spring, summer, autumn, and winter in high-resolution A4 and US Letter PDF formats."
+    },
+    {
+      "slug": "superheroes",
+      "name": "Superheroes",
+      "short_name": "Superheroes",
+      "tint": "aqua",
+      "description": "Original caped kid heroes, cosmic flyers, and fearless guardians drawn with bold, action-packed outlines for imaginative coloring.",
+      "seo_title": "Free Superhero Coloring Pages – Printable PDFs | Doodle",
+      "seo_description": "Download original free superhero coloring pages for kids and fans in 300 DPI A4 and US Letter PDF formats from Doodle."
     }
   ],
   "pages": [
@@ -3918,6 +3927,141 @@
         "coastal-lighthouse",
         "abstract-symmetry",
         "geometric-mandala"
+      ]
+    },
+    {
+      "slug": "sky-flyer-kid-hero",
+      "title": "Sky Flyer Kid Hero",
+      "collection": "superheroes",
+      "difficulty": "simple",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A cheerful young superhero wearing a domino mask, star emblem, and flowing cape soaring high above fluffy clouds and a city skyline.",
+      "seo_title": "Free Sky Flyer Superhero Coloring Page – Printable PDF | Doodle",
+      "seo_description": "Print a free sky flyer kid superhero coloring page flying above clouds and city buildings in A4 and US Letter PDF formats.",
+      "alt": "Black-and-white printable coloring page of a smiling kid superhero with a star cape flying above clouds and a city skyline",
+      "tags": [
+        "superhero",
+        "kid hero",
+        "cape",
+        "flying",
+        "city",
+        "kids"
+      ],
+      "related": [
+        "thunderbolt-runner",
+        "cosmic-astro-hero",
+        "starlight-guardian"
+      ]
+    },
+    {
+      "slug": "starlight-guardian",
+      "title": "Starlight Guardian",
+      "collection": "superheroes",
+      "difficulty": "classic",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A brave guardian hero with a flowing cape, starry headband, and star-crested shield standing on a hilltop beneath twinkling stars and clouds.",
+      "seo_title": "Free Starlight Guardian Superhero Coloring Page – Printable PDF | Doodle",
+      "seo_description": "Download a free superheroine guardian coloring page with cape and shield in 300 DPI A4 and US Letter PDF formats.",
+      "alt": "Black-and-white printable coloring page of a superheroine with a flowing cape and round star shield on a starry hilltop",
+      "tags": [
+        "superhero",
+        "guardian",
+        "shield",
+        "cape",
+        "stars",
+        "heroine"
+      ],
+      "related": [
+        "sky-flyer-kid-hero",
+        "cosmic-astro-hero",
+        "thunderbolt-runner"
+      ]
+    },
+    {
+      "slug": "thunderbolt-runner",
+      "title": "Thunderbolt Runner",
+      "collection": "superheroes",
+      "difficulty": "simple",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A fast-moving young hero wearing winged sneakers, a mask, and a lightning-bolt suit sprinting forward with crisp comic speed lines.",
+      "seo_title": "Free Thunderbolt Runner Superhero Coloring Page – Printable PDF | Doodle",
+      "seo_description": "Print a free lightning-bolt superhero runner coloring page with winged sneakers in A4 and US Letter PDF formats.",
+      "alt": "Black-and-white printable coloring page of a running kid superhero with winged sneakers and a lightning bolt emblem",
+      "tags": [
+        "superhero",
+        "runner",
+        "lightning",
+        "sneakers",
+        "kids",
+        "action"
+      ],
+      "related": [
+        "sky-flyer-kid-hero",
+        "cosmic-astro-hero",
+        "starlight-guardian"
+      ]
+    },
+    {
+      "slug": "cosmic-astro-hero",
+      "title": "Cosmic Astro Hero",
+      "collection": "superheroes",
+      "difficulty": "classic",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A friendly space-faring superhero in a rounded helmet and flowing cape waving among a ringed planet, smiling crescent moon, and shooting stars.",
+      "seo_title": "Free Cosmic Astro Superhero Coloring Page – Printable PDF | Doodle",
+      "seo_description": "Download a free space superhero coloring page with planets, moon, and shooting stars in A4 and US Letter PDF formats.",
+      "alt": "Black-and-white printable coloring page of a cosmic superhero in a space helmet and cape floating near a ringed planet and moon",
+      "tags": [
+        "superhero",
+        "space",
+        "astronaut",
+        "planet",
+        "moon",
+        "kids"
+      ],
+      "related": [
+        "sky-flyer-kid-hero",
+        "starlight-guardian",
+        "thunderbolt-runner"
+      ]
+    },
+    {
+      "slug": "forest-shield-hero",
+      "title": "Forest Shield Hero",
+      "collection": "superheroes",
+      "difficulty": "classic",
+      "featured": true,
+      "recent": true,
+      "popular": true,
+      "date": "2026-12-09",
+      "description": "A young nature-guardian superhero wearing a leaf-shaped mask and cape, holding a round oak-leaf shield beside woodland trees, ferns, mushrooms, and a friendly squirrel.",
+      "seo_title": "Free Forest Shield Superhero Coloring Page – Printable PDF | Doodle",
+      "seo_description": "Download a free woodland forest guardian superhero coloring page with oak-leaf shield in A4 and US Letter PDF formats.",
+      "alt": "Black-and-white printable coloring page of a forest superhero with a leaf mask, cape, and oak-leaf shield beside woodland trees and a squirrel",
+      "tags": [
+        "superhero",
+        "forest",
+        "shield",
+        "nature",
+        "squirrel",
+        "kids"
+      ],
+      "related": [
+        "starlight-guardian",
+        "sky-flyer-kid-hero",
+        "cute-fox"
       ]
     }
   ]
