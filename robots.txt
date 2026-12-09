@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://doodle.melvinvarghese.in/sitemap.xml

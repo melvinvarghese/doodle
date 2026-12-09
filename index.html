@@ -3,171 +3,295 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Browse free printable A4 coloring pages, from bold shapes to detailed woodland scenes.">
-  <meta name="theme-color" content="#f8f5ed">
-  <title>Doodle — Printable Coloring Pages</title>
-  <style>
-    :root { color-scheme: light; --paper: #f8f5ed; --ink: #253b30; --muted: #526057; --green: #24523d; --line: #d9dfd5; --white: #fff; }
-    * { box-sizing: border-box; }
-    body { margin: 0; background: var(--paper); color: var(--ink); font: 1rem/1.55 system-ui, sans-serif; }
-    img { display: block; max-width: 100%; }
-    .wrap { width: min(1100px, 92%); margin-inline: auto; }
-    header .wrap { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding-block: 1.2rem; }
-    .brand { font: bold 1.85rem Georgia, serif; letter-spacing: -.06em; color: var(--ink); text-decoration: none; }
-    .nav { color: var(--green); text-underline-offset: .27em; }
-    .intro { display: grid; grid-template-columns: 1.45fr 1fr; align-items: center; gap: clamp(1rem, 5vw, 5rem); padding: clamp(1.25rem, 5vw, 4.5rem); border-radius: 1.5rem; background: #e4ebdd; }
-    h1, h2, h3 { margin: 0; font-family: Georgia, serif; }
-    h1 { font-size: clamp(2.55rem, 6.5vw, 5.15rem); line-height: .98; letter-spacing: -.065em; }
-    .intro p { max-width: 34ch; margin: 1.1rem 0 0; }
-    .intro-art { width: min(100%, 240px); margin-inline: auto; border: 1px solid #bfcebf; border-radius: .5rem; box-shadow: 7px 8px 0 #c7d6c3; transform: rotate(4deg); }
-    #gallery { padding-block: 2.7rem 4rem; }
-    h2 { font-size: clamp(1.8rem, 5vw, 2.55rem); letter-spacing: -.035em; }
-    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: .75rem; padding-top: 1rem; }
-    label { display: grid; gap: .3rem; font-size: .9rem; font-weight: 650; }
-    input, select, button { font: inherit; }
-    input, select { width: 100%; min-height: 2.85rem; padding: .45rem .75rem; border: 1px solid #a4b0a7; border-radius: .55rem; background: var(--white); color: var(--ink); }
-    :focus-visible { outline: 3px solid #a6442c; outline-offset: 3px; }
-    #status { color: var(--muted); margin: 1rem 0; }
-    .cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 220px), 1fr)); gap: 1rem; }
-    .card { display: flex; flex-direction: column; overflow: hidden; background: var(--white); border: 1px solid var(--line); border-radius: 1rem; }
-    .sheet { display: grid; place-items: center; min-height: 0; padding: 1rem; background: #ecf0e7; text-decoration: none; }
-    .sheet img { width: 100%; max-width: 185px; aspect-ratio: 360 / 509; object-fit: contain; background: white; border: 1px solid #d5ded2; border-radius: .25rem; }
-    .details { display: flex; flex-direction: column; flex: 1; align-items: flex-start; padding: .95rem; }
-    .meta { margin: 0 0 .3rem; color: var(--muted); font-size: .82rem; }
-    h3 { font-size: 1.2rem; line-height: 1.15; margin-bottom: .85rem; }
-    .download, #more { display: inline-flex; align-items: center; min-height: 2.75rem; border: 0; border-radius: .5rem; padding: .45rem .8rem; cursor: pointer; font-weight: 650; background: var(--green); color: white; text-decoration: none; }
-    .download { margin-top: auto; }
-    .download:hover, #more:hover { background: #193f2e; }
-    #more { display: flex; margin: 1.5rem auto 0; }
-    #more[hidden] { display: none; }
-    @media (max-width: 610px) {
-      .intro { grid-template-columns: 1fr; }
-      .intro-art { display: none; }
-      .filters { grid-template-columns: 1fr 1fr; }
-      .filters label:first-child { grid-column: 1 / -1; }
-      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .7rem; }
-      .sheet, .details { padding: .65rem; }
-    }
-    @media (max-width: 350px) { .cards { grid-template-columns: 1fr; } }
-  </style>
+  <title>Doodle — Free Printable Coloring Pages (A4 &amp; US Letter PDF)</title>
+  <meta name="description" content="Download 30 original, free printable coloring pages in 300 DPI A4 and US Letter PDF formats. Animals, nature, cozy worlds, mandalas, fantasy, and seasonal sheets.">
+  <link rel="canonical" href="https://doodle.melvinvarghese.in/">
+  <meta name="theme-color" content="#FAF7F2">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Doodle">
+  <meta property="og:title" content="Doodle — Free Printable Coloring Pages (A4 &amp; US Letter PDF)">
+  <meta property="og:description" content="Download 30 original, free printable coloring pages in 300 DPI A4 and US Letter PDF formats. Animals, nature, cozy worlds, mandalas, fantasy, and seasonal sheets.">
+  <meta property="og:url" content="https://doodle.melvinvarghese.in/">
+  <meta property="og:image" content="https://doodle.melvinvarghese.in/assets/images/previews/cute-fox-coloring-page.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Doodle — Free Printable Coloring Pages (A4 &amp; US Letter PDF)">
+  <meta name="twitter:description" content="Download 30 original, free printable coloring pages in 300 DPI A4 and US Letter PDF formats. Animals, nature, cozy worlds, mandalas, fantasy, and seasonal sheets.">
+  <meta name="twitter:image" content="https://doodle.melvinvarghese.in/assets/images/previews/cute-fox-coloring-page.webp">
+  <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,400&family=Nunito+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/css/style.css">
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebSite", "name": "Doodle", "url": "https://doodle.melvinvarghese.in/", "description": "Free printable coloring pages in A4 and US Letter PDF formats."}</script>
 </head>
 <body>
-  <header>
-    <div class="wrap">
-      <a class="brand" href="./" aria-label="Doodle home">doodle.</a>
-      <a class="nav" href="#gallery">Browse pages</a>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="/" aria-label="Doodle home">
+        <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="2" y="2" width="28" height="28" rx="8" fill="#D7EFE3" stroke="#1B332B" stroke-width="2"/>
+          <path d="M9.5 21.5C10.5 14 16.5 9.5 22.5 10.5C21.5 16.5 17 21.5 9.5 21.5Z" fill="#F2D3D8" stroke="#1B332B" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M9.5 21.5L17.5 13.5" stroke="#1B332B" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+        doodle
+      </a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>Menu</button>
+      <nav id="primary-nav" aria-label="Primary">
+        <ul class="nav-links" data-nav-list>
+          <li><a href="/coloring-pages/">Coloring Pages</a></li>
+          <li><a href="/coloring-pages/animals/">Animals</a></li>
+          <li><a href="/coloring-pages/cozy-world/">Cozy Worlds</a></li>
+          <li><a href="/activities/">Activities</a></li>
+          <li><a href="/about/">About</a></li>
+          <li><a href="/coloring-pages/" class="nav-cta">Browse All 30</a></li>
+        </ul>
+      </nav>
     </div>
   </header>
-  <main class="wrap">
-    <section class="intro" aria-labelledby="page-title">
+  <main id="main">
+    <section class="wrap hero" aria-labelledby="hero-title">
       <div>
-        <h1 id="page-title">A little time to color.</h1>
-        <p>Free A4 coloring pages for kids and adults. Pick a design, print it, and make it yours.</p>
+        <h1 id="hero-title">Color. Create. Enjoy.</h1>
+        <p class="hero-lead">Free, thoughtfully drawn black-and-white coloring pages for kids, parents, classrooms, and quiet evenings. Preview any sheet and download crisp A4 or US Letter PDFs with zero sign-up.</p>
+        <div class="hero-actions">
+          <a href="/coloring-pages/" class="btn-primary">Browse All 30 Coloring Pages</a>
+          <a href="#collections" class="btn-secondary">Explore 6 Collections</a>
+        </div>
+        <div class="hero-facts">
+          <span>30 original illustrations</span>
+          <span>300 DPI A4 &amp; US Letter PDFs</span>
+          <span>100% free, no login</span>
+        </div>
       </div>
-      <img class="intro-art" src="thumbnails/owl-reading-in-a-tree-hollow.webp" width="360" height="509" alt="Line drawing of an owl reading in a tree hollow">
+      <div class="hero-stage">
+        <div class="hero-backdrop" aria-hidden="true"></div>
+        <a href="/coloring-pages/animals/cute-fox/" class="print-sheet" aria-label="View Cute Fox coloring page">
+          <img src="/assets/images/previews/cute-fox-coloring-page.webp" alt="Black-and-white printable coloring page of a cute woodland fox curled on a mossy log with ferns and mushrooms" width="720" height="960">
+          <div class="print-caption">
+            <span>Cute Fox</span>
+            <span>A4 &middot; Letter</span>
+          </div>
+        </a>
+      </div>
     </section>
-    <section id="gallery" aria-labelledby="gallery-title">
-      <h2 id="gallery-title">Coloring pages</h2>
-      <div class="filters">
-        <label>Search <input id="search" type="search" placeholder="Try fox or owl" autocomplete="off" disabled></label>
-        <label>Collection <select id="category" disabled><option value="">All collections</option></select></label>
-        <label>Difficulty <select id="difficulty" disabled>
-          <option value="">All levels</option>
-          <option value="simple">Simple</option>
-          <option value="classic">Classic</option>
-          <option value="detailed">Detailed</option>
-        </select></label>
+
+    <section id="collections" class="wrap section" aria-labelledby="collections-title">
+      <div class="section-head">
+        <h2 id="collections-title">Explore Collections</h2>
+        <a href="/coloring-pages/" class="section-link">View all 30 pages</a>
       </div>
-      <p id="status" role="status">Loading coloring pages…</p>
-      <noscript>Enable JavaScript to browse the coloring pages.</noscript>
-      <div id="cards" class="cards"></div>
-      <button id="more" type="button" aria-controls="cards" hidden>Show more pages</button>
+      <div class="collections-list">
+        <a href="/coloring-pages/animals/" class="collection-item tint-mint">
+  <span class="collection-name">Cute Animals</span>
+  <span class="collection-count">8 pages</span>
+</a>
+<a href="/coloring-pages/nature/" class="collection-item tint-blush">
+  <span class="collection-name">Nature &amp; Flowers</span>
+  <span class="collection-count">5 pages</span>
+</a>
+<a href="/coloring-pages/cozy-world/" class="collection-item tint-aqua">
+  <span class="collection-name">Cozy Worlds</span>
+  <span class="collection-count">5 pages</span>
+</a>
+<a href="/coloring-pages/mandala/" class="collection-item tint-mint">
+  <span class="collection-name">Mandala &amp; Patterns</span>
+  <span class="collection-count">4 pages</span>
+</a>
+<a href="/coloring-pages/fantasy/" class="collection-item tint-blush">
+  <span class="collection-name">Fantasy Worlds</span>
+  <span class="collection-count">4 pages</span>
+</a>
+<a href="/coloring-pages/seasonal/" class="collection-item tint-aqua">
+  <span class="collection-name">Seasonal Coloring</span>
+  <span class="collection-count">4 pages</span>
+</a>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="featured-title">
+      <div class="section-head">
+        <h2 id="featured-title">Featured Coloring Pages</h2>
+        <a href="/coloring-pages/cozy-world/" class="section-link">Explore Cozy Worlds</a>
+      </div>
+      <div class="featured-grid">
+        <article class="featured-spotlight">
+          <img src="/assets/images/previews/cozy-reading-corner-coloring-page.webp" alt="Black-and-white printable coloring page of a cozy reading corner with armchair, books, mug, and moonlit window" width="720" height="960" loading="lazy" decoding="async">
+          <div>
+            <p style="font-size:0.86rem;color:var(--sea-green);font-weight:600;margin:0 0 0.4rem;">Cozy Worlds</p>
+            <h3 style="font-size:1.65rem;margin-bottom:0.6rem;">Cozy Reading Corner</h3>
+            <p style="color:var(--ink-muted);margin:0 0 1.25rem;">A cushioned armchair draped with a knit throw, stacked books, a steaming mug, and a paned window opening onto a crescent moon. Built for slow, relaxing evening coloring.</p>
+            <a href="/coloring-pages/cozy-world/cozy-reading-corner/" class="btn-primary">Get Free PDF</a>
+          </div>
+        </article>
+        <div class="featured-side">
+          <a href="/coloring-pages/animals/cute-fox/" class="mini-row">
+  <img src="/assets/images/previews/cute-fox-coloring-page.webp" alt="Black-and-white printable coloring page of a cute woodland fox curled on a mossy log with ferns and mushrooms" width="720" height="960" loading="lazy" decoding="async">
+  <div>
+    <div style="font-size:0.82rem;color:var(--ink-muted);">Cute Animals</div>
+    <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:600;">Cute Fox</div>
+    <div style="font-size:0.88rem;color:var(--sea-green);font-weight:600;">A4 &amp; US Letter PDF</div>
+  </div>
+</a>
+<a href="/coloring-pages/nature/wildflower-garden/" class="mini-row">
+  <img src="/assets/images/previews/wildflower-garden-coloring-page.webp" alt="Black-and-white printable coloring page of a wildflower garden with daisies, poppies, lavender, and butterflies" width="720" height="960" loading="lazy" decoding="async">
+  <div>
+    <div style="font-size:0.82rem;color:var(--ink-muted);">Nature &amp; Flowers</div>
+    <div style="font-family:var(--font-display);font-size:1.2rem;font-weight:600;">Wildflower Garden</div>
+    <div style="font-size:0.88rem;color:var(--sea-green);font-weight:600;">A4 &amp; US Letter PDF</div>
+  </div>
+</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="recent-title">
+      <div class="section-head">
+        <h2 id="recent-title">Recently Added Printables</h2>
+        <a href="/coloring-pages/" class="section-link">See full archive</a>
+      </div>
+      <div class="sheet-grid">
+        <article class="sheet-card">
+  <a class="sheet-thumb" href="/coloring-pages/animals/baby-rabbit/" aria-label="View Baby Rabbit coloring page">
+    <img src="/assets/images/previews/baby-rabbit-coloring-page.webp" alt="Black-and-white printable coloring page of a baby rabbit sitting in clover with two daisies" width="720" height="960" loading="lazy" decoding="async">
+  </a>
+  <p class="sheet-meta">Cute Animals &middot; Simple</p>
+  <h3 class="sheet-title"><a href="/coloring-pages/animals/baby-rabbit/">Baby Rabbit</a></h3>
+  <div class="sheet-actions">
+    <a class="btn-dl-sm" href="/assets/downloads/baby-rabbit-coloring-page-a4.pdf" download data-track-download data-track-file="baby-rabbit-a4.pdf" data-track-size="A4" data-track-collection="Cute Animals">Download PDF</a>
+    <a class="btn-view-sm" href="/coloring-pages/animals/baby-rabbit/">A4 / Letter</a>
+  </div>
+</article><article class="sheet-card">
+  <a class="sheet-thumb" href="/coloring-pages/animals/happy-puppy/" aria-label="View Happy Puppy coloring page">
+    <img src="/assets/images/previews/happy-puppy-coloring-page.webp" alt="Black-and-white printable coloring page of a smiling puppy on grass with a butterfly" width="720" height="960" loading="lazy" decoding="async">
+  </a>
+  <p class="sheet-meta">Cute Animals &middot; Simple</p>
+  <h3 class="sheet-title"><a href="/coloring-pages/animals/happy-puppy/">Happy Puppy</a></h3>
+  <div class="sheet-actions">
+    <a class="btn-dl-sm" href="/assets/downloads/happy-puppy-coloring-page-a4.pdf" download data-track-download data-track-file="happy-puppy-a4.pdf" data-track-size="A4" data-track-collection="Cute Animals">Download PDF</a>
+    <a class="btn-view-sm" href="/coloring-pages/animals/happy-puppy/">A4 / Letter</a>
+  </div>
+</article><article class="sheet-card">
+  <a class="sheet-thumb" href="/coloring-pages/animals/baby-elephant/" aria-label="View Baby Elephant coloring page">
+    <img src="/assets/images/previews/baby-elephant-coloring-page.webp" alt="Black-and-white printable coloring page of a baby elephant spraying water droplets near lotus leaves" width="720" height="960" loading="lazy" decoding="async">
+  </a>
+  <p class="sheet-meta">Cute Animals &middot; Simple</p>
+  <h3 class="sheet-title"><a href="/coloring-pages/animals/baby-elephant/">Baby Elephant</a></h3>
+  <div class="sheet-actions">
+    <a class="btn-dl-sm" href="/assets/downloads/baby-elephant-coloring-page-a4.pdf" download data-track-download data-track-file="baby-elephant-a4.pdf" data-track-size="A4" data-track-collection="Cute Animals">Download PDF</a>
+    <a class="btn-view-sm" href="/coloring-pages/animals/baby-elephant/">A4 / Letter</a>
+  </div>
+</article><article class="sheet-card">
+  <a class="sheet-thumb" href="/coloring-pages/nature/flower-bouquet/" aria-label="View Flower Bouquet coloring page">
+    <img src="/assets/images/previews/flower-bouquet-coloring-page.webp" alt="Black-and-white printable coloring page of a flower bouquet in a ceramic vase tied with a ribbon" width="720" height="960" loading="lazy" decoding="async">
+  </a>
+  <p class="sheet-meta">Nature &amp; Flowers &middot; Classic</p>
+  <h3 class="sheet-title"><a href="/coloring-pages/nature/flower-bouquet/">Flower Bouquet</a></h3>
+  <div class="sheet-actions">
+    <a class="btn-dl-sm" href="/assets/downloads/flower-bouquet-coloring-page-a4.pdf" download data-track-download data-track-file="flower-bouquet-a4.pdf" data-track-size="A4" data-track-collection="Nature &amp; Flowers">Download PDF</a>
+    <a class="btn-view-sm" href="/coloring-pages/nature/flower-bouquet/">A4 / Letter</a>
+  </div>
+</article>
+      </div>
+    </section>
+
+    <section class="wrap section" aria-labelledby="popular-title">
+      <div class="section-head">
+        <h2 id="popular-title">Popular Coloring Pages</h2>
+        <a href="/activities/" class="section-link">Coloring tips &amp; activities</a>
+      </div>
+      <div class="sheet-grid">
+        <article class="sheet-card">
+  <a class="sheet-thumb" href="/coloring-pages/animals/cute-fox/" aria-label="View Cute Fox coloring page">
+    <img src="/assets/images/previews/cute-fox-coloring-page.webp" alt="Black-and-white printable coloring page of a cute woodland fox curled on a mossy log with ferns and mushrooms" width="720" height="960" loading="lazy" decoding="async">
+  </a>
+  <p class="sheet-meta">Cute Animals &middot; Simple</p>
+  <h3 class="sheet-title"><a href="/coloring-pages/animals/cute-fox/">Cute Fox</a></h3>
+  <div class="sheet-actions">
+    <a class="btn-dl-sm" href="/assets/downloads/cute-fox-coloring-page-a4.pdf" download data-track-download data-track-file="cute-fox-a4.pdf" data-track-size="A4" data-track-collection="Cute Animals">Download PDF</a>
+    <a class="btn-view-sm" href="/coloring-pages/animals/cute-fox/">A4 / Letter</a>
+  </div>
+</article><article class="sheet-card">
+  <a class="sheet-thumb" href="/coloring-pages/animals/baby-rabbit/" aria-label="View Baby Rabbit coloring page">
+    <img src="/assets/images/previews/baby-rabbit-coloring-page.webp" alt="Black-and-white printable coloring page of a baby rabbit sitting in clover with two daisies" width="720" height="960" loading="lazy" decoding="async">
+  </a>
+  <p class="sheet-meta">Cute Animals &middot; Simple</p>
+  <h3 class="sheet-title"><a href="/coloring-pages/animals/baby-rabbit/">Baby Rabbit</a></h3>
+  <div class="sheet-actions">
+    <a class="btn-dl-sm" href="/assets/downloads/baby-rabbit-coloring-page-a4.pdf" download data-track-download data-track-file="baby-rabbit-a4.pdf" data-track-size="A4" data-track-collection="Cute Animals">Download PDF</a>
+    <a class="btn-view-sm" href="/coloring-pages/animals/baby-rabbit/">A4 / Letter</a>
+  </div>
+</article><article class="sheet-card">
+  <a class="sheet-thumb" href="/coloring-pages/animals/sleeping-cat/" aria-label="View Sleeping Cat coloring page">
+    <img src="/assets/images/previews/sleeping-cat-coloring-page.webp" alt="Black-and-white printable coloring page of a sleeping cat curled on a woven cushion beside yarn" width="720" height="960" loading="lazy" decoding="async">
+  </a>
+  <p class="sheet-meta">Cute Animals &middot; Simple</p>
+  <h3 class="sheet-title"><a href="/coloring-pages/animals/sleeping-cat/">Sleeping Cat</a></h3>
+  <div class="sheet-actions">
+    <a class="btn-dl-sm" href="/assets/downloads/sleeping-cat-coloring-page-a4.pdf" download data-track-download data-track-file="sleeping-cat-a4.pdf" data-track-size="A4" data-track-collection="Cute Animals">Download PDF</a>
+    <a class="btn-view-sm" href="/coloring-pages/animals/sleeping-cat/">A4 / Letter</a>
+  </div>
+</article><article class="sheet-card">
+  <a class="sheet-thumb" href="/coloring-pages/animals/friendly-owl/" aria-label="View Friendly Owl coloring page">
+    <img src="/assets/images/previews/friendly-owl-coloring-page.webp" alt="Black-and-white printable coloring page of an owl on an oak branch under a crescent moon" width="720" height="960" loading="lazy" decoding="async">
+  </a>
+  <p class="sheet-meta">Cute Animals &middot; Classic</p>
+  <h3 class="sheet-title"><a href="/coloring-pages/animals/friendly-owl/">Friendly Owl</a></h3>
+  <div class="sheet-actions">
+    <a class="btn-dl-sm" href="/assets/downloads/friendly-owl-coloring-page-a4.pdf" download data-track-download data-track-file="friendly-owl-a4.pdf" data-track-size="A4" data-track-collection="Cute Animals">Download PDF</a>
+    <a class="btn-view-sm" href="/coloring-pages/animals/friendly-owl/">A4 / Letter</a>
+  </div>
+</article>
+      </div>
+    </section>
+
+    <section class="wrap section" style="border-top:0;padding-top:0;" aria-labelledby="about-home-title">
+      <div class="about-band">
+        <div>
+          <h2 id="about-home-title">Made for paper, pencils, and unhurried afternoons.</h2>
+          <p style="margin:0;color:var(--ink-muted);">Doodle is an independent printable coloring studio. Every illustration is formatted for both A4 and US Letter printers at 300 DPI so families, teachers, and solo colorists anywhere in the world can print cleanly at home.</p>
+        </div>
+        <div style="justify-self:start;">
+          <a href="/about/" class="btn-secondary">About Doodle</a>
+        </div>
+      </div>
     </section>
   </main>
-  <template id="card-template">
-    <article class="card">
-      <a class="sheet"><img width="360" height="509" loading="lazy" decoding="async" alt=""></a>
-      <div class="details">
-        <p class="meta"></p>
-        <h3></h3>
-        <a class="download" download>Download A4 PDF</a>
+  <footer class="site-footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--font-display);font-size:1.35rem;color:var(--ink);">doodle</strong>
+          <p style="max-width:36ch;margin-top:0.5rem;">Free printable coloring pages in 300 DPI A4 and US Letter PDF formats. Color. Create. Enjoy.</p>
+        </div>
+        <div>
+          <strong style="color:var(--ink);">Collections</strong>
+          <ul class="footer-links">
+            <li><a href="/coloring-pages/animals/">Cute Animals</a></li>
+          <li><a href="/coloring-pages/nature/">Nature &amp; Flowers</a></li>
+          <li><a href="/coloring-pages/cozy-world/">Cozy Worlds</a></li>
+          <li><a href="/coloring-pages/mandala/">Mandala &amp; Patterns</a></li>
+          <li><a href="/coloring-pages/fantasy/">Fantasy Worlds</a></li>
+          <li><a href="/coloring-pages/seasonal/">Seasonal Coloring</a></li>
+          </ul>
+        </div>
+        <div>
+          <strong style="color:var(--ink);">Explore &amp; Info</strong>
+          <ul class="footer-links">
+            <li><a href="/coloring-pages/">All Coloring Pages</a></li>
+            <li><a href="/activities/">Creative Activities</a></li>
+            <li><a href="/about/">About Doodle</a></li>
+            <li><a href="/contact/">Contact</a></li>
+            <li><a href="/privacy/">Privacy Policy</a></li>
+          </ul>
+        </div>
       </div>
-    </article>
-  </template>
-  <script type="module">
-    const search = document.querySelector('#search');
-    const category = document.querySelector('#category');
-    const difficulty = document.querySelector('#difficulty');
-    const status = document.querySelector('#status');
-    const cards = document.querySelector('#cards');
-    const more = document.querySelector('#more');
-    const template = document.querySelector('#card-template');
-    const levels = { simple: 'Simple', classic: 'Classic', detailed: 'Detailed' };
-    const pageSize = 24;
-    let pages = [];
-    let results = [];
-    let shown = 0;
-
-    function makeCard(page) {
-      const card = template.content.cloneNode(true);
-      const preview = card.querySelector('.sheet');
-      preview.href = page.pdf;
-      preview.setAttribute('aria-label', 'Open A4 PDF for ' + page.title);
-      const image = card.querySelector('img');
-      image.src = page.thumbnail;
-      card.querySelector('.meta').textContent = page.category + ' · ' + levels[page.difficulty];
-      card.querySelector('h3').textContent = page.title;
-      const download = card.querySelector('.download');
-      download.href = page.pdf;
-      download.setAttribute('aria-label', 'Download A4 PDF for ' + page.title);
-      return card;
-    }
-
-    function showNextBatch(moveFocus = false) {
-      const batch = document.createDocumentFragment();
-      const end = Math.min(shown + pageSize, results.length);
-      const firstNewCard = shown;
-      for (const page of results.slice(shown, end)) batch.append(makeCard(page));
-      cards.append(batch);
-      shown = end;
-      more.hidden = shown >= results.length;
-      status.textContent = results.length === 0
-        ? 'No matching pages. Try another search or change the filters.'
-        : 'Showing ' + shown + ' of ' + results.length + ' coloring ' + (results.length === 1 ? 'page.' : 'pages.');
-      if (moveFocus) cards.children[firstNewCard]?.querySelector('.sheet').focus();
-    }
-
-    function filterPages() {
-      const terms = search.value.trim().toLowerCase().split(/\s+/).filter(Boolean);
-      results = pages.filter(page => {
-        const keywords = Array.isArray(page.tags) ? page.tags.join(' ') : '';
-        const content = [page.title, page.category, page.difficulty, keywords].join(' ').toLowerCase();
-        return terms.every(term => content.includes(term))
-          && (!category.value || page.category === category.value)
-          && (!difficulty.value || page.difficulty === difficulty.value);
-      });
-      shown = 0;
-      cards.replaceChildren();
-      showNextBatch();
-    }
-
-    try {
-      const response = await fetch('./catalog.json');
-      if (!response.ok) throw new Error('Catalog HTTP ' + response.status);
-      pages = await response.json();
-      for (const name of [...new Set(pages.map(page => page.category))].sort()) {
-        category.add(new Option(name, name));
-      }
-      search.addEventListener('input', filterPages);
-      category.addEventListener('change', filterPages);
-      difficulty.addEventListener('change', filterPages);
-      more.addEventListener('click', () => showNextBatch(true));
-      for (const control of [search, category, difficulty]) control.disabled = false;
-      filterPages();
-    } catch (error) {
-      status.textContent = 'The gallery could not load. On the website, keep catalog.json beside index.html and reload.';
-      console.error(error);
-    }
-  </script>
+      <div class="footer-bottom">
+        <span>&copy; 2026 Doodle. Free for personal, family, and classroom printing.</span>
+        <span>doodle.melvinvarghese.in</span>
+      </div>
+    </div>
+  </footer>
+  <script src="/assets/js/app.js" defer></script>
 </body>
 </html>
