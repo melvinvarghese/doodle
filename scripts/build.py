@@ -57,7 +57,7 @@ def render_head(title: str, description: str, canonical_path: str, og_image: str
   <link rel="icon" href="/assets/icons/favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/css/style.css">{ld_blocks}{ga4_block}
 </head>"""
 
@@ -72,16 +72,15 @@ def render_header(active: str = "") -> str:
     <div class="wrap header-inner">
       <a class="brand" href="/" aria-label="Doodle home">
         <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-          <rect x="2" y="2" width="28" height="28" rx="6" fill="#D4ECE1" stroke="#172A24" stroke-width="2"/>
-          <path d="M9.5 21.5C10.5 14 16.5 9.5 22.5 10.5C21.5 16.5 17 21.5 9.5 21.5Z" fill="#F1CDD3" stroke="#172A24" stroke-width="1.8" stroke-linejoin="round"/>
-          <path d="M9.5 21.5L17.5 13.5" stroke="#172A24" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="2" y="2" width="28" height="28" rx="9" fill="#2B39C2"/>
+          <path d="M8 19c2-8 8-11 8-4 0 6 5 5 8-2" stroke="#FFE568" stroke-width="2.8" stroke-linecap="round"/>
         </svg>
         doodle
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" data-nav-toggle>Menu</button>
       <nav id="primary-nav" aria-label="Primary">
         <ul class="nav-links" data-nav-list>
-          <li><a href="/coloring-pages/"{current('all')}>All 30 Pages</a></li>
+          <li><a href="/coloring-pages/"{current('all')}>Coloring Pages</a></li>
           <li><a href="/coloring-pages/animals/"{current('animals')}>Animals</a></li>
           <li><a href="/coloring-pages/nature/"{current('nature')}>Nature</a></li>
           <li><a href="/coloring-pages/cozy-world/"{current('cozy-world')}>Cozy Worlds</a></li>
@@ -103,7 +102,7 @@ def render_footer() -> str:
     <div class="wrap">
       <div class="footer-grid">
         <div>
-          <strong style="font-family:var(--font-display);font-size:1.7rem;font-weight:400;color:var(--ink);">doodle</strong>
+          <strong class="footer-brand">doodle</strong>
           <p style="max-width:34ch;margin-top:0.45rem;color:var(--ink-soft);">Free printable coloring pages in 300 DPI A4 and US Letter PDF formats. {esc(SITE['tagline'])}</p>
         </div>
         <div>
@@ -115,7 +114,7 @@ def render_footer() -> str:
         <div>
           <strong style="color:var(--ink);">Studio</strong>
           <ul class="footer-links">
-            <li><a href="/coloring-pages/">All 30 Coloring Pages</a></li>
+            <li><a href="/coloring-pages/">All Coloring Pages</a></li>
             <li><a href="/activities/">Creative Activities</a></li>
             <li><a href="/about/">About Doodle</a></li>
             <li><a href="/contact/">Contact</a></li>
@@ -129,7 +128,7 @@ def render_footer() -> str:
       </div>
     </div>
   </footer>
-  <script src="/assets/js/app.js" defer></script>
+  <script src="/assets/js/app.js?v=2" defer></script>
 </body>
 </html>"""
 
@@ -166,25 +165,16 @@ def write_page(rel_path: str, content: str):
 
 
 def build_home():
-    hero_a = PAGES_BY_SLUG["cute-fox"]
-    hero_b = PAGES_BY_SLUG["wildflower-garden"]
-    spotlight = PAGES_BY_SLUG["cozy-reading-corner"]
+    picks = [PAGES_BY_SLUG[slug] for slug in ("cute-fox", "floral-mandala", "cozy-reading-corner")]
     recent_pages = [p for p in PAGES if p.get("recent")][:4]
     popular_pages = [p for p in PAGES if p.get("popular")][:4]
-
-    col_cells = "\n".join(
-        f"""<a href="/coloring-pages/{c['slug']}/" class="index-cell">
-  <div class="index-cell-top">
-    <span class="index-num">0{idx}</span>
-    <span class="swatch-dot swatch-{c['tint']}" aria-hidden="true"></span>
-  </div>
-  <div>
-    <h3 class="index-title">{esc(c['name'])}</h3>
-    <p class="index-desc">{esc(c['description'])}</p>
-  </div>
-  <span class="index-count">{sum(1 for p in PAGES if p['collection'] == c['slug'])} printable sheets &rarr;</span>
-</a>"""
-        for idx, c in enumerate(DATA["collections"], start=1)
+    collection_links = "\n".join(
+        f'''<li><a href="/coloring-pages/{c['slug']}/">
+          <span class="swatch-dot swatch-{c['tint']}" aria-hidden="true"></span>
+          <span>{esc(c['name'])}</span>
+          <span class="collection-arrow" aria-hidden="true">&rarr;</span>
+        </a></li>'''
+        for c in DATA["collections"]
     )
 
     schema = [{
@@ -198,63 +188,23 @@ def build_home():
     body = f"""{render_head("Doodle — Free Printable Coloring Pages (A4 & US Letter PDF)", "Download 30 original, free printable coloring pages in 300 DPI A4 and US Letter PDF formats. Animals, nature, cozy worlds, mandalas, fantasy, and seasonal sheets.", "/", "/assets/images/previews/cute-fox-coloring-page.webp", schema)}
 {render_header("home")}
   <main id="main">
-    <section class="wrap studio-hero" aria-labelledby="hero-title">
-      <div class="studio-hero-copy">
-        <div>
-          <h1 id="hero-title">{esc(SITE['tagline'])}</h1>
-          <p class="studio-lead">Free black-and-white printable coloring sheets for kids, classrooms, and quiet evenings. Open any page, pick A4 or US Letter, and print at home with zero sign-up.</p>
-        </div>
-        <div class="studio-actions">
-          <a href="/coloring-pages/" class="btn-ink">Browse All 30 Sheets</a>
-          <a href="#collections" class="link-underline">Explore 6 Collections</a>
-        </div>
-        <div class="studio-specs">
-          <div><span>FORMAT</span><strong>A4 &amp; US Letter PDF</strong></div>
-          <div><span>RESOLUTION</span><strong>300 DPI Print-Ready</strong></div>
-          <div><span>ACCESS</span><strong>Free, No Login</strong></div>
-        </div>
+    <div class="wrap home-lead">
+      <h1>Pick a page.<br><span>Make it yours.</span></h1>
+      <div class="home-lead-copy">
+        <p>Free coloring pages to print at home or in the classroom.</p>
+        <a href="/coloring-pages/" class="btn-ink">Browse the library</a>
       </div>
-      <div class="studio-hero-art">
-        <a href="/coloring-pages/{hero_a['collection']}/{hero_a['slug']}/" class="specimen-pin">
-          <img src="/assets/images/previews/{hero_a['slug']}-coloring-page.webp" alt="{esc(hero_a['alt'])}" width="720" height="960">
-          <div class="specimen-foot">
-            <strong>{esc(hero_a['title'])}</strong>
-            <span class="specimen-num">NO. 01</span>
-          </div>
-        </a>
-        <a href="/coloring-pages/{hero_b['collection']}/{hero_b['slug']}/" class="specimen-pin">
-          <img src="/assets/images/previews/{hero_b['slug']}-coloring-page.webp" alt="{esc(hero_b['alt'])}" width="720" height="960">
-          <div class="specimen-foot">
-            <strong>{esc(hero_b['title'])}</strong>
-            <span class="specimen-num">NO. 09</span>
-          </div>
-        </a>
-      </div>
-    </section>
+    </div>
 
-    <section id="collections" class="wrap section-band" aria-labelledby="collections-title">
-      <div class="band-head">
-        <h2 id="collections-title">Six Collections</h2>
-        <a href="/coloring-pages/" class="link-underline">View all 30 sheets</a>
-      </div>
-      <div class="index-table">
-        {col_cells}
-      </div>
-    </section>
-
-    <section class="wrap section-band" aria-labelledby="featured-title">
-      <div class="studio-spread">
-        <div class="spread-art">
-          <img src="/assets/images/previews/{spotlight['slug']}-coloring-page.webp" alt="{esc(spotlight['alt'])}" width="720" height="960" loading="lazy" decoding="async">
-        </div>
-        <div class="spread-body">
-          <span class="specimen-num">FEATURED SHEET &middot; COZY WORLDS</span>
-          <h2 id="featured-title">{esc(spotlight['title'])}</h2>
-          <p style="margin:0;color:var(--ink-soft);">{esc(spotlight['description'])}</p>
-          <div class="studio-actions" style="margin-top:0.5rem;">
-            <a href="/assets/downloads/{spotlight['slug']}-coloring-page-a4.pdf" download class="btn-ink" data-track-download data-track-file="{spotlight['slug']}-a4.pdf" data-track-size="A4" data-track-collection="Cozy Worlds">Download A4 PDF</a>
-            <a href="/coloring-pages/{spotlight['collection']}/{spotlight['slug']}/" class="link-underline">A4 &amp; US Letter options</a>
-          </div>
+    <section class="wrap print-board" aria-labelledby="print-board-title">
+      <nav class="collection-rail" aria-labelledby="collections-title">
+        <h2 id="collections-title">Collections</h2>
+        <ul>{collection_links}</ul>
+      </nav>
+      <div class="print-board-gallery">
+        <h2 id="print-board-title">Ready to color</h2>
+        <div class="print-picks">
+          {"".join(sheet_card(p) for p in picks)}
         </div>
       </div>
     </section>
@@ -269,7 +219,7 @@ def build_home():
       </div>
     </section>
 
-    <section class="wrap section-band" style="border-bottom:0;" aria-labelledby="popular-title">
+    <section class="wrap section-band" aria-labelledby="popular-title">
       <div class="band-head">
         <h2 id="popular-title">Most Printed</h2>
         <a href="/activities/" class="link-underline">Classroom &amp; home activities</a>
@@ -328,7 +278,7 @@ def build_all_pages_index():
         </select>
       </label>
     </div>
-    <p id="filter-status" class="filter-status" role="status">Showing {len(PAGES)} of {len(PAGES)} free printable coloring pages.</p>
+    <p id="filter-status" class="filter-status" role="status"></p>
     <div class="sheet-grid" data-filter-grid style="margin-bottom:4rem;">
       {cards}
     </div>
@@ -353,7 +303,7 @@ def build_collections():
             ]
         }]
         other_cols = "\n        ".join(
-            f'<a href="/coloring-pages/{c["slug"]}/" class="index-cell"><div class="index-cell-top"><span class="swatch-dot swatch-{c["tint"]}" aria-hidden="true"></span><span class="index-count">{sum(1 for p in PAGES if p["collection"] == c["slug"])} sheets</span></div><h3 class="index-title">{esc(c["name"])}</h3></a>'
+            f'<a href="/coloring-pages/{c["slug"]}/" class="index-cell"><div class="index-cell-top"><span class="swatch-dot swatch-{c["tint"]}" aria-hidden="true"></span></div><h3 class="index-title">{esc(c["name"])}</h3></a>'
             for c in DATA["collections"] if c["slug"] != col["slug"]
         )
         body = f"""{render_head(col["seo_title"], col["seo_description"], path, first_prev, schema)}
@@ -510,7 +460,7 @@ def build_static_pages():
     <h2>Why Both A4 and US Letter?</h2>
     <p>Most printable websites only size their PDFs for one region, causing awkward cropping when printed elsewhere. Every Doodle coloring page ships in both <strong>A4</strong> (210 &times; 297 mm) and <strong>US Letter</strong> (8.5 &times; 11 in) at 300 DPI so your printer gets crisp black lines and balanced margins.</p>
     <h2>How You Can Use Our Pages</h2>
-    <p>All 30 coloring pages are free for personal, family, homeschool, and classroom use. You are welcome to print as many copies as you need for your home or students. Please do not resell or redistribute the digital PDFs on other websites.</p>
+    <p>The coloring pages are free for personal, family, homeschool, and classroom use. You are welcome to print as many copies as you need for your home or students. Please do not resell or redistribute the digital PDFs on other websites.</p>
   </main>
 {render_footer()}"""
     write_page("about/index.html", about_body)
@@ -545,7 +495,7 @@ def build_static_pages():
 {render_header("")}
   <main id="main" class="wrap prose-page">
     <h1>This page wandered off the sketchbook.</h1>
-    <p>We couldn't find the URL you requested. You can browse all 30 free printable coloring pages or jump into one of our six collections.</p>
+    <p>We couldn't find the URL you requested. You can browse the free printable coloring pages or explore a collection.</p>
     <p><a class="btn-ink" href="/coloring-pages/">Browse All Coloring Pages</a></p>
   </main>
 {render_footer()}"""

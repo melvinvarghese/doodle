@@ -39,7 +39,7 @@
       if (statusEl) {
         statusEl.textContent = visible === 0
           ? 'No coloring pages matched your filter. Try clearing the search box.'
-          : `Showing ${visible} of ${cards.length} free printable coloring pages.`;
+          : 'Showing matching coloring pages.';
       }
     };
 
